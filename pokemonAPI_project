@@ -1,0 +1,43 @@
+import requests
+import pandas as pd
+import json
+
+def get_data(p_name):
+    PokemonAPI = requests.get("https://pokeapi.co/api/v2/pokemon?offset=0&limit=1351").json()
+    df_PokemonAPI = pd.DataFrame(PokemonAPI["results"])
+    if p_name not in list(df_PokemonAPI["name"]):
+        print("Pokemon does not exists")
+        return
+    i = df_PokemonAPI.index[df_PokemonAPI["name"] == p_name]
+    i = i[0]
+    p_API = requests.get(df_PokemonAPI.loc[i ,"url"]).json()
+    p_id = p_API["id"]
+    p_height = p_API["height"]
+    p_weight = p_API["weight"]
+    p_abilities = p_API["abilities"]
+    print(f"Pokemon name: {p_name}\nPokemon id: {p_id}\nPokemon height: {p_height}\nPokemon weight: {p_weight}\nPokemon abilities: {p_abilities}")
+
+get_data("bulbasaur")
+#r_pokemon = requests.get("https://pokeapi.co/api/v2/pokemon/641")
+#with open(r"c:\Users\USER\Desktop\pokemonAPI.json", 'w') as f_API:
+    #f_API.write(r_pokemon.content.decode("utf-8"))
+
+#with open(r"c:\Users\USER\Desktop\pokemonAPI.json", 'r') as f:
+    #pokemonAPI = json.load(f)
+
+#print(pokemonAPI.get("id"))
+#def pokemon_data(p_name):
+    #if p_name not in pokemonAPI["name"]:
+        #print("Pokemon does not exists")
+        #return
+    #p_index = pokemonAPI["name"].index(p_name)
+    #print(p_index)
+    
+    #p_id = pokemonAPI["id"][p_index]
+    #p_height = pokemonAPI["height"][p_index]
+    #p_weight = pokemonAPI["weight"][p_index]
+    #p_abilities = pokemonAPI["abilities"][p_index]
+    #print(f"Pokemon name: {p_name}\nPokemon id: {p_id}\nPokemon height: {p_height}\nPokemon weight: {p_weight}\nPokemon abilities: {p_abilities}")
+
+#p_name = input("Please enter Pokemon's name: ")
+#pokemon_data(p_name)
